@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Khảo sát Fan cứng Nguyễn Nhật Ánh</title>
+    <style>
+        * { box-sizing: border-box; } /* Đảm bảo tính toán kích thước chuẩn */
+        
+        body {
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden; /* Cấm cuộn trang tuyệt đối */
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: url('https://i.pinimg.com/736x/8e/1a/10/8e1a1005937101567222108759508935.jpg'); 
+            background-size: cover;
+            background-position: center;
+            /* Chạm vào đâu cũng sẽ kích hoạt sự kiện */
+            cursor: pointer; 
+            touch-action: manipulation;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.94);
+            padding: 20px 15px; /* Padding nhỏ hơn xíu cho điện thoại nhỏ */
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            
+            /* Quan trọng: Chiều rộng linh hoạt theo màn hình */
+            width: 90%; 
+            max-width: 400px; 
+            
+            position: relative;
+            z-index: 1; 
+        }
+
+        h1 { color: #d35400; font-size: 20px; margin-bottom: 8px; margin-top: 0; }
+        p { font-size: 15px; color: #333; margin-bottom: 15px; line-height: 1.4;}
+        
+        .btn-group {
+            margin-top: 15px;
+            height: 50px; /* Chiều cao vùng chứa nút */
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 15px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+            transition: top 0.1s, left 0.1s; /* Tốc độ bay */
+            white-space: nowrap; /* Không cho chữ xuống dòng */
+        }
+
+        #btnYes {
+            background-color: #2ecc71; color: white;
+            position: relative;
+            z-index: 10;
+            pointer-events: auto; 
+        }
+
+        #btnNo {
+            background-color: #e74c3c; color: white;
+            position: absolute;
+            right: 10px; 
+            z-index: 9999;
+            pointer-events: auto;
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            color: #c0392b;
+            font-weight: bold;
+            font-size: 16px;
+            animation: popIn 0.5s;
+        }
+        @keyframes popIn { from {transform: scale(0);} to {transform: scale(1);} }
+
+        .meme-img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body onclick="moveButton()" ontouchstart="moveButton()">
+
+    <div class="container"> 
+        <h1>Gửi Phan Lê Trang<br>(Cô gái Hà Tĩnh)</h1>
+        
+        <img src="" alt="Meme" class="meme-img" id="meme">
+
+        <p>
+            Dựa trên sở thích đọc <b>Nguyễn Nhật Ánh</b> và niềm đam mê <b>Bún</b> của cậu.<br><br>
+            Hệ thống tâm linh vũ trụ xác nhận gu người yêu của cậu là:
+        </p>
+        
+        <h2 style="color: #2980b9; font-size: 17px;">
+            "Một chàng trai đeo kính, thư sinh và... chính là TỚ!"
+        </h2>
+
+        <p style="font-size: 13px; color: #7f8c8d;">(Cậu không chối được đâu!)</p>
+
+        <div class="btn-group">
+            <button id="btnYes" onclick="acceptLove(event)" ontouchstart="acceptLove(event)">Chuẩn luôn!</button>
+            
+            <button id="btnNo" onclick="moveButton()" ontouchstart="moveButton()">Mơ đi cưng</button>
+        </div>
+
+        <div id="result" class="hidden-message">
+            <br>
+            Haha! Bấm "Chuẩn luôn" rồi nhé! <br>
+            Đã chụp màn hình làm bằng chứng! <br>
+            Hà Tĩnh mãi đỉnh, đi ăn bún thôi! :))
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            var btnNo = document.getElementById("btnNo");
+            
+            // Nếu đã bấm Yes rồi thì nút No không chạy nữa
+            if (btnNo.style.display === "none") return;
+
+            // Lấy kích thước màn hình
+            var screenWidth = window.innerWidth;
+            var screenHeight = window.innerHeight;
+            
+            // Lấy kích thước nút
+            var btnW = btnNo.offsetWidth;
+            var btnH = btnNo.offsetHeight;
+
+            // Tính toán vùng an toàn (trừ lề 10px mỗi bên)
+            // Công thức: Random * (Màn hình - Kích thước nút - 20px lề) + 10px lề
+            var maxX = screenWidth - btnW - 20;
+            var maxY = screenHeight - btnH - 20;
+
+            var randomX = Math.random() * maxX + 10;
+            var randomY = Math.random() * maxY + 10;
+
+            // Chuyển sang fixed để bay tự do trên màn hình
+            btnNo.style.position = "fixed"; 
+            btnNo.style.left = randomX + "px";
+            btnNo.style.top = randomY + "px";
+            
+            // Xóa thuộc tính cũ
+            btnNo.style.right = "auto";
+            btnNo.style.bottom = "auto";
+        }
+
+        function acceptLove(event) {
+            // Ngăn sự kiện lan ra body (để không kích hoạt moveButton)
+            if (event) event.stopPropagation();
+
+            var img = document.getElementById("meme");
+            img.style.display = "inline-block";
+            img.src = "https://media.giphy.com/media/TdfyKrN7HGTIY/giphy.gif"; 
+            
+            document.getElementById("result").style.display = "block";
+            document.getElementById("btnYes").style.display = "none";
+            document.getElementById("btnNo").style.display = "none";
+            document.querySelector("h1").innerText = "Đã bắt được Trang!";
+            
+            // Tắt chức năng bay nhảy sau khi đã đồng ý
+            document.body.onclick = null;
+            document.body.ontouchstart = null;
+        }
+    </script>
+</body>
+</html>
